@@ -1274,3 +1274,99 @@ h3 {
   background: var(--rose);
   color: rgb(255 255 255 / 88%);
 }
+
+/* ---------- Photos du cabinet, posées en biais (avant la citation) ---------- */
+
+.cabinet {
+  padding: 10px 0 70px;
+  background: var(--blush);
+}
+
+.cabinet-photos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.cabinet-frame {
+  width: min(330px, 42%);
+  margin: 0;
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 24px 50px rgb(128 78 78 / 16%);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms ease;
+}
+
+.cabinet-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.cabinet-frame--left {
+  z-index: 1;
+  transform: rotate(-5deg) translateX(18px);
+}
+
+.cabinet-frame--right {
+  margin-top: 70px;
+  transform: rotate(4deg) translateX(-18px);
+}
+
+.cabinet-frame:hover {
+  z-index: 2;
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 30px 60px rgb(128 78 78 / 22%);
+}
+
+/* l'apparition au défilement garde l'inclinaison */
+.motion-ready .cabinet-frame[data-reveal] {
+  opacity: 0;
+}
+
+.motion-ready .cabinet-frame--left[data-reveal] {
+  transform: rotate(-12deg) translate(-30px, 30px);
+}
+
+.motion-ready .cabinet-frame--right[data-reveal] {
+  transform: rotate(11deg) translate(30px, 40px);
+  transition-delay: 150ms;
+}
+
+.motion-ready .cabinet-frame--left[data-reveal].is-visible {
+  opacity: 1;
+  transform: rotate(-5deg) translateX(18px);
+}
+
+.motion-ready .cabinet-frame--right[data-reveal].is-visible {
+  opacity: 1;
+  transform: rotate(4deg) translateX(-18px);
+}
+
+.motion-ready .cabinet-frame[data-reveal].is-visible:hover {
+  transform: rotate(0deg) scale(1.03);
+  transition-delay: 0ms;
+}
+
+@media (max-width: 700px) {
+  .cabinet {
+    padding-bottom: 50px;
+  }
+
+  .cabinet-frame {
+    width: 48%;
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .cabinet-frame img {
+    border-radius: 11px;
+  }
+
+  .cabinet-frame--right {
+    margin-top: 44px;
+  }
+}
